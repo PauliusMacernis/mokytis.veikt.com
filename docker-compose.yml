@@ -1,0 +1,20 @@
+version: "3.9"  # optional since v1.27.0
+services:
+  web:
+    build: ./docker/apache
+    ports:
+      - "8081:80"
+    volumes:
+      - ./web:/usr/local/apache2/htdocs
+      - ./docker/apache/httpd.conf:/usr/local/apache2/conf/httpd.conf
+#      - logvolume01:/var/log
+    depends_on:
+      - php
+  php:
+    build: ./docker/php
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./web:/srv
+#volumes:
+#  logvolume01: {}

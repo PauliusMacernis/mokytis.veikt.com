@@ -13,7 +13,7 @@ echo '<!doctype html><html>
 
 mb_internal_encoding('UTF-8');
 
-const KNOWLEDGE_BASE_DIR = 'kb';
+const KNOWLEDGE_BASE_DIR = '/var/www/kb';
 const FILESYSTEM_ITEMS_TO_IGNORE = [
     '.',
     '..',
@@ -46,7 +46,6 @@ if (isset($_REQUEST['test']) && ($_REQUEST['test'] !== '')) {
     }
 
     if ($question) {
-
         $Parsedown = new \Parsedown();
 
         echo
@@ -66,10 +65,7 @@ if (isset($_REQUEST['test']) && ($_REQUEST['test'] !== '')) {
             . '<hr>'
             . '<button id="showAnswer" onclick="$( \'#answer\' ).toggle();">Answer</button>'
             . '<div id="answer" style="display: none;">' . trim($Parsedown->text($question['a'])) . '</div>';
-
     }
-
-
 }
 
 echo '<hr style="margin-top: 10em">';
@@ -103,15 +99,15 @@ if ($countQuestionsAvailable > 1) {
     //echo sprintf('<button id="lastQuestion" onclick="window.location=\'?test=%s&question=%s\';">Last</button>', urlencode($_REQUEST['test']), $countQuestionsAvailable);
 }
 
-if($countQuestionsAvailable > 1 && $countQuestionRand === 1) {
+if ($countQuestionsAvailable > 1 && $countQuestionRand === 1) {
     echo sprintf('<button id="firstQuestion" disabled>First</button>');
-} elseif($countQuestionsAvailable > 1) {
+} elseif ($countQuestionsAvailable > 1) {
     echo sprintf('<button id="firstQuestion" onclick="window.location=\'?test=%s&question=%s\';">First</button>', urlencode($_REQUEST['test']), 1);
 }
 
-if($countQuestionsAvailable > 1 && $countQuestionRand === $countQuestionsAvailable) {
+if ($countQuestionsAvailable > 1 && $countQuestionRand === $countQuestionsAvailable) {
     echo sprintf('<button id="lastQuestion" disabled>Last</button>');
-} elseif($countQuestionsAvailable > 1) {
+} elseif ($countQuestionsAvailable > 1) {
     echo sprintf('<button id="lastQuestion" onclick="window.location=\'?test=%s&question=%s\';">Last</button>', urlencode($_REQUEST['test']), $countQuestionsAvailable);
 }
 
